@@ -8,7 +8,7 @@ import SectionContent from "@/components/ui/SectionContent";
 import { educationFieldObject } from "../../../resume-builder/template/_components/formConfig/ResumeFormDefaultValues";
 import { ResumeBuilderSchemaType } from "../../../resume-builder/template/_components/formConfig/ResumeFormValidationSchema";
 
-const educational_details = () => {
+const EducationDetails = () => {
   const {control , watch , formState: { errors } } = useFormContext<ResumeBuilderSchemaType>();
 
   const { fields, append, remove } = useFieldArray({
@@ -154,4 +154,4 @@ const educational_details = () => {
   );
 };
 
-export default educational_details;
+export default EducationDetails;

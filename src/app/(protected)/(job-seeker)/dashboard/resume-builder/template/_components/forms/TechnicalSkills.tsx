@@ -1,31 +1,15 @@
 "use client";
 import React from "react";
-import { useForm, useFieldArray, useFormContext } from "react-hook-form";
+import { useFieldArray, useFormContext } from "react-hook-form";
 import FormSelectDropdown from "@/components/inputComponent/FormSelectDropdown";
 import SkillRangeFieldComponent from "@/components/inputComponent/SkillRangeFeildComponent";
 import InputFieldComponent from "@/components/inputComponent/InputFeildComponent";
 import TextareaFieldComponent from "@/components/inputComponent/TextareaFieldComponent";
 import SectionContent from "@/components/ui/SectionContent";
-import FormButton from "@/components/inputComponent/FormButton";
 import { ResumeBuilderSchemaType } from "../formConfig/ResumeFormValidationSchema";
 
-interface SkillItem {
-  skill: string;
-  proficiency: number;
-}
-
-interface ProjectItem {
-  title: string;
-  description: string;
-}
-
-interface FormData {
-  skills: SkillItem[];
-  projects: ProjectItem[];
-}
-
 const TechnicalSkills = () => {
-const {control , watch , formState: { errors } } = useFormContext<ResumeBuilderSchemaType>();
+  const { control } = useFormContext<ResumeBuilderSchemaType>();
 
   const { fields, append, remove } = useFieldArray({
     control,
@@ -65,10 +49,6 @@ const {control , watch , formState: { errors } } = useFormContext<ResumeBuilderS
         )}
       </div>
     );
-  };
-
-  const onSubmit = (data: FormData) => {
-    console.log("Form submitted:", data);
   };
 
   return (

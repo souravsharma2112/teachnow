@@ -1,13 +1,10 @@
 "use client"
 import React from "react";
-import { useForm, useFieldArray, useFormContext } from "react-hook-form";
-import { yupResolver } from "@hookform/resolvers/yup";
-import * as yup from "yup";
+import { useFieldArray, useFormContext } from "react-hook-form";
 import InputFieldComponent from "@/components/inputComponent/InputFeildComponent";
 import CheckboxFieldComponent from "@/components/inputComponent/CheckboxFieldComponent";
 import FormSelectDropdown from "@/components/inputComponent/FormSelectDropdown";
 import SectionContent from "@/components/ui/SectionContent";
-import FormButton from "@/components/inputComponent/FormButton";
 import { ResumeBuilderSchemaType } from "../../../resume-builder/template/_components/formConfig/ResumeFormValidationSchema";
 
 const employmentTypeOptions = [
@@ -26,30 +23,6 @@ const jobTitleOptions = [
   { value: "qa_engineer", label: "QA Engineer" },
 ];
 
-const workExperienceSchema = yup.object({
-  workexperience_details: yup
-    .array()
-    .of(
-      yup.object({
-        companyName: yup.string().required("Company Name is required"),
-        jobTitle: yup.string().required("Job Title is required"),
-        employmentType: yup.string().required("Type of Employment is required"),
-        currentCompany: yup.boolean(),
-        fromDate: yup.string().required("From Date is required"),
-        toDate: yup.string().when("currentCompany", {
-          is: false,
-          then: (schema) => schema.required("To Date is required"),
-          otherwise: (schema) => schema.notRequired(),
-        }),
-        aboutWork: yup.string().required("About Work Experience is required"),
-      })
-    )
-    .required("At least one work experience is required")
-    .min(1, "Add at least one work experience"),
-});
-
-type FormValues = yup.InferType<typeof workExperienceSchema>;
-
 const workExperienceFieldObject = {
   companyName: "",
   jobTitle: "",
@@ -67,10 +40,6 @@ const WorkExperienceDetails = () => {
     control,
     name: "workexperience_details",
   });
-
-  const onSubmit = (data: FormValues) => {
-    console.log("Form Data:", data);
-  };
 
   return (
      <SectionContent

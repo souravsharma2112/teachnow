@@ -12,7 +12,6 @@ import {
   FormProvider,
   SubmitHandler,
   useForm,
-  useWatch,
 } from "react-hook-form";
 import {
   ResumeFormDefaultValues,
