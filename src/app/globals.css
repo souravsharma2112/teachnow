@@ -1,0 +1,271 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+
+  /* ---------------- main color ------------- */
+  --primary-color: #4679b5;
+  --primary-bg:#9BC9FF;
+  --primary-bg-hover:#89b8f0;
+  --primary-color-dark: #3b5a8c;
+  --secondary-color: #1e2d42;
+  --light-black: #262626;
+  --paragraph-light-color: #505050;
+  --box-shadow: 0 12px 40px #0e37b18a;
+}
+.box-hover{
+  transition: all 0.3s ease;
+}
+
+.box-hover:hover{
+  box-shadow:0 6px 20px #0e37b159;
+  transform: scale(1.07);
+}
+/* 
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+*/
+
+/* global.css or CSS module */
+.hide-scrollbar {
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Opera */
+}
+
+.no-select {
+  user-select: none; /* Disable text selection */
+}
+
+/* in your globals.css or component css */
+@keyframes border-glow {
+  0% {
+    border-color: var(--primary-color); /* blue-500 */
+    box-shadow: 0 0 4px var(--primary-color);
+  }
+  50% {
+    border-color: var(--secondary-color); /* blue-600 */
+    box-shadow: 0 0 8px var(--secondary-color);
+  }
+  100% {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 1px var(--primary-color);
+  }
+}
+.border-animate-blue {
+  animation: border-glow 1.5s infinite ease-in-out;
+}
+
+
+
+p {
+  color: var(--paragraph-light-color);
+  font-size: 16px;
+  line-height: clamp(20px, 3vw, 26px);
+}
+
+/* @media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+} */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+input {
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+  /* ✅ Optional: smoother text rendering */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent; /* 👈 removes click flash on mobile */
+  transition: background 0.3s ease, color 0.3s ease;
+}
+button {
+  cursor: pointer;
+}
+.pb-O {
+  padding-bottom: 0px !important;
+}
+/* =================== section content start ================== */
+
+.section-content {
+  color: var(--secondary-color);
+}
+
+.section-content h1 {
+  font-size: clamp(36px, 5vw, 52px);
+  color: var(--secondary-color);
+  font-family: "Satoshi-Black";
+  font-weight: 900;
+  line-height: clamp(40px, 7vw, 66px);
+  letter-spacing: 0%;
+  vertical-align: middle;
+  margin-bottom: clamp(1rem, 2.5vw, 25px);
+}
+.section-content h2 {
+  font-family: Poppins;
+  font-weight: 700;
+  font-style: Bold;
+  font-size: clamp(28px, 3vw, 52px);
+  line-height: clamp(32px, 4vw, 66px);
+  letter-spacing: 0%;
+  vertical-align: middle;
+  text-transform: capitalize;
+  /* text-align: center; */
+  margin-bottom: clamp(1rem, 2.5vw, 25px);
+}
+.section-content span {
+  color: var(--primary-color);
+}
+/* =================== section content end ================== */
+.section {
+  padding: clamp(30px, 5vw, 55px) 0;
+}
+
+.ringCircleBgElement {
+  position: absolute;
+  z-index: 1;
+}
+.rightBottomAlign {
+  right: 0px;
+  bottom: 0px;
+}
+.leftTopAlign {
+  top: 0px;
+  left: 0px;
+}
+
+.applyBtn {
+  padding: 0.2px;
+  padding: 5px !important;
+  padding-left: 12px !important;
+}
+.applyBtn svg {
+  width: 26px !important;
+  height: 26px !important;
+}
+
+/* --------------------- select box css --------------- */
+.selectBoxCSS .react-select__control {
+  border: 1px solid #9bc9ff;
+  border-radius: 50px;
+  min-height: 40px;
+  box-shadow: none;
+  font-weight: 400;
+  font-family: "Poppins", sans-serif;
+  font-style: normal;
+  line-height: 24px;
+  letter-spacing: 0%;
+  vertical-align: middle;
+}
+
+.selectBoxCSS .react-select__placeholder,
+.selectBoxCSS .react-select__single-value {
+  font-weight: 400;
+  font-size: clamp(14px, 2vw, 16px);
+  text-align: center;
+  font-family: "Poppins", sans-serif;
+  font-style: normal;
+  line-height: 24px;
+  letter-spacing: 0%;
+  color: var(--primary-color);
+}
+
+@media (max-width: 576px) {
+  .selectBoxCSS .react-select__control {
+    padding: 2px;
+  }
+
+  .selectBoxCSS .react-select__control {
+    padding: 2px 6px;
+  }
+}
+/* Swiper Custom Styles Scoped under .swiperCSS */
+.swiperCSS {
+  position: relative;
+  padding-bottom: 50px !important;
+}
+
+/* Pagination Dots */
+.swiperCSS .swiper-pagination {
+  bottom: 10px !important;
+  text-align: center;
+}
+
+.swiperCSS .swiper-pagination-bullet {
+  width: 12px;
+  height: 12px;
+  background-color: #d1d5db;
+  opacity: 1;
+  margin: 0 6px;
+  transition: all 0.3s ease;
+  border-radius: 9999px;
+}
+
+.swiperCSS .swiper-pagination-bullet-active {
+  background-color: #4679b5;
+  transform: scale(1.3);
+}
+
+/* Navigation Buttons */
+.swiperCSS .swiper-button-next,
+.swiperCSS .swiper-button-prev {
+  color: #1e3a8a;
+  background-color: rgba(255, 255, 255, 0.85);
+  padding: 8px;
+  border-radius: 9999px;
+  width: 40px;
+  height: 40px;
+  top: 50%;
+  transform: translateY(-50%);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.swiperCSS .swiper-button-next::after,
+.swiperCSS .swiper-button-prev::after {
+  font-size: 20px;
+}
+
+.swiperCSS .swiper-button-prev {
+  left: 10px;
+}
+
+.swiperCSS .swiper-button-next {
+  right: 10px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+.pointtPad {
+  padding-top: 0.3rem;
+}
