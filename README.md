@@ -6,7 +6,7 @@ Frontend web application for **Teach Now** — an education job portal, teaching
 
 ## Tech Stack
 
-- **Framework:** [Next.js 15.3.5](https://nextjs.org/) (App Router, Turbopack in dev)
+- **Framework:** [Next.js 15.5.31](https://nextjs.org/) (App Router, Turbopack in dev)
 - **Language:** [TypeScript 5](https://www.typescriptlang.org/) (`strict` mode)
 - **UI & Styling:** [React 19](https://react.dev/), [Tailwind CSS v4](https://tailwindcss.com/), CSS Modules, custom `Satoshi` & `FontAwesome` fonts, Google Fonts (`Geist`, `Geist Mono`, `DM Sans`, `Poppins`)
 - **Forms & Validation:** `react-hook-form`, `@hookform/resolvers`, `yup`
