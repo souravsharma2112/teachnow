@@ -6,13 +6,13 @@ import UserCardFeildComponent from "@/components/inputComponent/UserCardFeildCom
 import SectionContent from "@/components/ui/SectionContent";
 import React from "react";
 import { useFormContext } from "react-hook-form";
-import {ResumeBuilderType} from "../formConfig/ResumeFormDefaultValues";
+import { ResumeBuilderSchemaType } from "../formConfig/ResumeFormValidationSchema";
 
 const PersonalDetails = () => {
   const {
     control,
     formState: { errors },
-  } = useFormContext<ResumeBuilderType>();
+  } = useFormContext<ResumeBuilderSchemaType>();
 
   return (
     <>
