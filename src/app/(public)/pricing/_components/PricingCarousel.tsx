@@ -2,6 +2,7 @@
 
 import React from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
+import { Pagination } from "swiper/modules";
 import styles from "./style.module.css";
 import { FaCheckCircle } from "react-icons/fa";
 import "swiper/css";
@@ -45,16 +46,23 @@ const PricingCarousel = () => {
     return (
         <div className={styles.wrapper}>
             <Swiper
-                slidesPerView={1.4}
+                modules={[Pagination]}
+                className={`${styles.swiper} swiperCSS`}
+                spaceBetween={16}
+                slidesPerView={1.15}
+                pagination={{ clickable: true }}
                 breakpoints={{
                     568: {
                         slidesPerView: 1.5,
+                        spaceBetween: 20,
                     },
                     768: {
-                        slidesPerView: 2.5,
+                        slidesPerView: 2.2,
+                        spaceBetween: 24,
                     },
                     1024: {
                         slidesPerView: 3,
+                        spaceBetween: 28,
                     },
                 }}
             >
@@ -64,27 +72,34 @@ const PricingCarousel = () => {
                             {plan.popular && (
                                 <div className={styles.popularTag}>Most Popular</div>
                             )}
-                            <h3 className={styles.title}>{plan.title}</h3>
-                            <p className={styles.subtitle}>{plan.subtitle}</p>
-                            <ul className={styles.list}>
-                                <li>
-                                    <FaCheckCircle /> {plan.credits}
-                                </li>
-                                <li>
-                                    <FaCheckCircle /> {plan.active}
-                                </li>
-                                <li>
-                                    <FaCheckCircle /> {plan.usage}
-                                </li>
-                            </ul>
-                            <div className={styles.priceRow}>
-                                <span className={styles.price}>{plan.price}</span>
-                                <span className={styles.original}>{plan.original}</span>
-                                <span className={styles.discount}>{plan.discount}</span>
+                            <div className={styles.cardBody}>
+                                <h3 className={styles.title}>{plan.title}</h3>
+                                <p className={styles.subtitle}>{plan.subtitle}</p>
+                                <ul className={styles.list}>
+                                    <li>
+                                        <FaCheckCircle aria-hidden="true" />
+                                        <span>{plan.credits}</span>
+                                    </li>
+                                    <li>
+                                        <FaCheckCircle aria-hidden="true" />
+                                        <span>{plan.active}</span>
+                                    </li>
+                                    <li>
+                                        <FaCheckCircle aria-hidden="true" />
+                                        <span>{plan.usage}</span>
+                                    </li>
+                                </ul>
                             </div>
-                            <button className={styles.button}>
-                                Buy Now <span className={styles.arrow}>→</span>
-                            </button>
+                            <div className={styles.cardFooter}>
+                                <div className={styles.priceRow}>
+                                    <span className={styles.price}>{plan.price}</span>
+                                    <span className={styles.original}>{plan.original}</span>
+                                    <span className={styles.discount}>{plan.discount}</span>
+                                </div>
+                                <button type="button" className={styles.button}>
+                                    Buy Now <span className={styles.arrow} aria-hidden="true">→</span>
+                                </button>
+                            </div>
                         </div>
                     </SwiperSlide>
                 ))}
